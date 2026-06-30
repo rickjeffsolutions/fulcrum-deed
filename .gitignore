@@ -1,0 +1,124 @@
+# fulcrum-deed .gitignore
+# started this file in like 5 mins before the standup, never finished — sorry
+
+# -----------------------------------------------------------------------
+# node / python garbage
+# -----------------------------------------------------------------------
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+dist/
+build/
+.eggs/
+*.egg-info/
+.cache/
+.parcel-cache/
+.next/
+out/
+
+# -----------------------------------------------------------------------
+# secrets — DO NOT commit .env files. Rohan I'm looking at you. again.
+# -----------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.json
+credentials.json
+# TODO: move the stripe key out of config/payments.py before v0.8 ships (#441)
+config/local_overrides.py
+*_secrets.yml
+
+# -----------------------------------------------------------------------
+# THE XML DUMP — do not ever commit this, it's 40GB of cursed county
+# recorder data from Cook County and it will absolutely destroy the repo
+# Fatima tried to add it once, git hung for 45 minutes. never again.
+# /tmp/cook_county_recorder_full_20240918.xml — DO NOT TOUCH
+# also the partial ones:
+# /tmp/ccr_chunk_*.xml
+# -----------------------------------------------------------------------
+/tmp/
+tmp/
+*.recorder.xml
+*_county_full_*.xml
+ccr_chunk_*.xml
+recorder_dump/
+raw_xml_imports/
+# если вдруг кто-то решит положить их сюда тоже — нет
+county_data/raw/
+county_data/scratch/
+
+# -----------------------------------------------------------------------
+# database / local state
+# -----------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+deed_graph.db
+# this one is 6GB locally, don't ask
+llc_ownership_cache.pickle
+entity_graph_*.pkl
+neo4j_data/
+postgres_data/
+
+# -----------------------------------------------------------------------
+# logs — there are way too many of these
+# -----------------------------------------------------------------------
+logs/
+*.log
+*.log.*
+npm-debug.log*
+yarn-error.log
+scraper_run_*.txt
+# the parse failures from the IL SOS scraper (JIRA-8827, still open as of March 14)
+parse_failures/
+
+# -----------------------------------------------------------------------
+# IDE / OS junk
+# -----------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# -----------------------------------------------------------------------
+# coverage / test artifacts
+# -----------------------------------------------------------------------
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+*.lcov
+test_output/
+
+# -----------------------------------------------------------------------
+# build artifacts / compiled stuff
+# -----------------------------------------------------------------------
+*.o
+*.so
+*.dylib
+*.wasm
+fulcrumdeed-*.tar.gz
+release/
+# the old webpack bundles, blocked since forever, see CR-2291
+static/bundles/legacy/
+
+# misc scratch stuff I keep putting here during dev
+scratch/
+playground/
+sandbox/
+# Dmitri left his test files in /notebooks last time, just blanket ignore
+notebooks/local_*
+*.ipynb_checkpoints
